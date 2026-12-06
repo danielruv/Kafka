@@ -43,9 +43,15 @@ Se necesitan 3 terminales abiertas al mismo tiempo.
 Requiere el pipeline de la actividad 2 enviando datos a `alertas-criticas`.
 
 ```bash
-spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 actividad3/spark_conteo.py
-spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 actividad3/spark_ventana.py
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0 actividad3/spark_conteo.py
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0 actividad3/spark_ventana.py
 ```
 
 - `actividad3/spark_conteo.py`: cuenta alertas por sensor (`outputMode("complete")`) y las imprime en consola cada 5 segundos.
 - `actividad3/spark_ventana.py`: temperatura media por sensor con ventana de 30 s que avanza cada 10 s, usando el `timestamp` del mensaje como tiempo del evento y watermark de 30 s (`outputMode("update")`).
+
+### Notas para correrlo en Windows
+
+- Se usó PySpark 4.3.0 con Java 21 (el conector de Kafka para Spark 4 es `spark-sql-kafka-0-10_2.13:4.3.0`).
+- En Windows Spark necesita `winutils.exe` y `hadoop.dll` en `C:\hadoop\bin` y las variables `HADOOP_HOME`, `SPARK_HOME` y `PYSPARK_PYTHON` definidas en la terminal.
+- El `docker-compose.yml` levanta el broker de Kafka en modo KRaft (`kafka-broker-1`, puerto 9092).
